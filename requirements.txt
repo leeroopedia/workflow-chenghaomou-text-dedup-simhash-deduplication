@@ -1,0 +1,13 @@
+# Core dependencies
+datasets>=2.14.0
+numpy>=1.24.0
+bitarray>=2.8.0
+xxhash>=3.3.0
+tomli>=2.0.0; python_version < "3.11"
+
+# Progress and logging
+tqdm>=4.65.0
+rich>=13.0.0
+
+# Testing (optional)
+pytest>=7.0.0

@@ -1,0 +1,41 @@
+# SimHash Deduplication Pipeline - Default Configuration
+#
+# This configuration file defines all parameters for the SimHash
+# near-duplicate detection pipeline. Adjust values to suit your dataset.
+
+[input]
+# Input type: "local_files" for parquet/csv/json, "local_hf_dataset" for saved HF datasets
+input_type = "local_files"
+file_type = "parquet"
+
+[input.read_arguments]
+path = "data/input"
+split = "train"
+
+[algorithm]
+algorithm_name = "simhash"
+text_column = "text"
+seed = 42
+batch_size = 10000
+
+# SimHash-specific parameters
+ngram_size = 3          # Size of character n-grams for tokenization
+f = 64                  # Fingerprint bit length (64 or 128)
+bit_diff = 3            # Maximum Hamming distance for duplicates
+num_bucket = 4          # Number of blocks for permutation bucketing
+min_length = 5          # Minimum token count for fingerprinting
+
+# False positive verification
+check_false_positive = false   # Set to true to enable Jaccard verification
+jaccard_threshold = 0.5        # Jaccard similarity threshold for verification
+
+[output]
+output_dir = "output"
+skip_filtering = false   # If true, keep all records with cluster labels
+clean_cache = false
+save_clusters = false    # Save cluster assignments as clusters.pickle
+keep_index_column = false
+keep_cluster_column = false
+
+[debug]
+enable_profiling = false

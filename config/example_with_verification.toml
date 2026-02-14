@@ -1,0 +1,40 @@
+# SimHash Deduplication with False Positive Verification
+#
+# This configuration enables the optional Jaccard similarity verification step
+# to reduce false positives at the cost of additional computation.
+
+[input]
+input_type = "local_files"
+file_type = "parquet"
+
+[input.read_arguments]
+path = "data/input"
+split = "train"
+
+[algorithm]
+algorithm_name = "simhash"
+text_column = "text"
+seed = 42
+batch_size = 10000
+
+# SimHash parameters
+ngram_size = 5
+f = 64
+bit_diff = 3
+num_bucket = 4
+min_length = 5
+
+# Enable false positive verification
+check_false_positive = true
+jaccard_threshold = 0.5
+
+[output]
+output_dir = "output"
+skip_filtering = true       # Keep all records, just add cluster labels
+clean_cache = false
+save_clusters = true         # Save cluster pickle for downstream analysis
+keep_index_column = true
+keep_cluster_column = true
+
+[debug]
+enable_profiling = false
